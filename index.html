@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoussaBoaz Dev — SaaS Development Services</title>
+    <meta name="description" content="Fullstack developer specializing in Laravel + Angular. I help entrepreneurs and agencies build SaaS applications faster.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #1a1a1a; background: #fff; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Header */
+        header { background: #fff; border-bottom: 1px solid #f0f0f0; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+        .logo { font-size: 22px; font-weight: 800; color: #1a1a1a; text-decoration: none; }
+        .nav-links a { color: #4b5563; text-decoration: none; font-weight: 500; margin-left: 32px; }
+        .nav-links a:hover { color: #000; }
+        .nav-links .btn { background: #000; color: #fff; padding: 10px 20px; border-radius: 8px; margin-left: 24px; }
+        .nav-links .btn:hover { background: #333; color: #fff; }
+        
+        /* Hero */
+        .hero { padding: 100px 0 80px; text-align: center; }
+        .hero-badge { display: inline-block; background: #f3f4f6; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 500; color: #4b5563; margin-bottom: 24px; }
+        .hero h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.02em; }
+        .hero p { font-size: 20px; color: #6b7280; max-width: 600px; margin: 0 auto 40px; }
+        .hero .btn { display: inline-block; background: #000; color: #fff; padding: 16px 32px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 18px; }
+        .hero .btn:hover { background: #333; }
+        .hero-secondary { margin-top: 16px; }
+        .hero-secondary a { color: #6b7280; text-decoration: underline; }
+        
+        /* Services */
+        .services { padding: 80px 0; background: #f9fafb; }
+        .services h2 { text-align: center; font-size: 36px; font-weight: 700; margin-bottom: 60px; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .service-card { background: #fff; padding: 32px; border-radius: 16px; border: 1px solid #e5e7eb; }
+        .service-card.featured { border-color: #000; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .featured-badge { display: inline-block; background: #000; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+        .service-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+        .service-price { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+        .service-price span { font-size: 16px; font-weight: 400; color: #6b7280; }
+        .service-desc { color: #6b7280; margin-bottom: 24px; }
+        .service-features { list-style: none; margin-bottom: 24px; }
+        .service-features li { padding: 8px 0; padding-left: 24px; position: relative; }
+        .service-features li::before { content: "✓"; position: absolute; left: 0; font-weight: bold; }
+        .service-card .btn { display: block; text-align: center; background: #000; color: #fff; padding: 14px 24px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+        .service-card .btn:hover { background: #333; }
+        .service-card .btn-secondary { background: #f3f4f6; color: #1f2937; }
+        .service-card .btn-secondary:hover { background: #e5e7eb; }
+        
+        /* Process */
+        .process { padding: 80px 0; }
+        .process h2 { text-align: center; font-size: 36px; font-weight: 700; margin-bottom: 60px; }
+        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+        .process-step { text-align: center; }
+        .step-number { width: 48px; height: 48px; background: #000; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; margin: 0 auto 16px; }
+        .process-step h4 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+        .process-step p { color: #6b7280; font-size: 15px; }
+        
+        /* Stack */
+        .stack { padding: 80px 0; background: #f9fafb; }
+        .stack h2 { text-align: center; font-size: 36px; font-weight: 700; margin-bottom: 48px; }
+        .stack-grid { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+        .stack-item { text-align: center; }
+        .stack-item img { width: 64px; height: 64px; margin-bottom: 12px; }
+        .stack-item h4 { font-weight: 600; }
+        .stack-item p { color: #6b7280; font-size: 14px; }
+        
+        /* CTA */
+        .cta { padding: 100px 0; background: #000; color: #fff; text-align: center; }
+        .cta h2 { font-size: 40px; font-weight: 700; margin-bottom: 20px; }
+        .cta p { font-size: 18px; opacity: 0.8; margin-bottom: 40px; }
+        .cta .btn { display: inline-block; background: #fff; color: #000; padding: 16px 32px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 18px; }
+        .cta .btn:hover { background: #f3f4f6; }
+        
+        /* Footer */
+        footer { padding: 40px 0; text-align: center; color: #6b7280; border-top: 1px solid #e5e7eb; }
+        footer a { color: #000; text-decoration: none; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .process-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">MoussaBoaz</a>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#stack">Stack</a>
+                <a href="mailto:contact@moussaboaz.dev" class="btn">Contact Me</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">Available for projects</div>
+            <h1>Build Your SaaS<br>in Record Time</h1>
+            <p>Fullstack developer specializing in Laravel + Angular. I help entrepreneurs and agencies launch production-ready applications faster with proven architecture and best practices.</p>
+            <a href="mailto:contact@moussaboaz.dev?subject=SaaS%20Project%20Inquiry" class="btn">Start Your Project</a>
+            <p class="hero-secondary">or <a href="#services">see my services</a></p>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Choose Your Package</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Starter Setup</h3>
+                    <div class="service-price">€200</div>
+                    <p class="service-desc">Perfect for developers who want a solid foundation.</p>
+                    <ul class="service-features">
+                        <li>Complete Laravel + Angular setup</li>
+                        <li>Authentication system configured</li>
+                        <li>Docker environment ready</li>
+                        <li>2 hours of consulting</li>
+                        <li>Documentation & code walkthrough</li>
+                    </ul>
+                    <a href="mailto:contact@moussaboaz.dev?subject=Starter%20Setup%20Inquiry" class="btn btn-secondary">Get Started</a>
+                </div>
+                
+                <div class="service-card featured">
+                    <div class="featured-badge">Most Popular</div>
+                    <h3>SaaS Launch Pack</h3>
+                    <div class="service-price">€779</div>
+                    <p class="service-desc">Everything you need to launch your SaaS in weeks, not months.</p>
+                    <ul class="service-features">
+                        <li>Complete starter setup</li>
+                        <li>Custom feature development</li>
+                        <li>Stripe payments integration</li>
+                        <li>Admin dashboard</li>
+                        <li>Deployment to production</li>
+                        <li>5 hours of consulting</li>
+                        <li>30 days email support</li>
+                    </ul>
+                    <a href="mailto:contact@moussaboaz.dev?subject=SaaS%20Launch%20Pack%20Inquiry" class="btn">Get Started</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Custom Development</h3>
+                    <div class="service-price">€120<span>/hour</span></div>
+                    <p class="service-desc">Need something specific? Let's discuss your requirements.</p>
+                    <ul class="service-features">
+                        <li>Custom API development</li>
+                        <li>Frontend features</li>
+                        <li>Code review & optimization</li>
+                        <li>Technical consulting</li>
+                        <li>Architecture planning</li>
+                    </ul>
+                    <a href="mailto:contact@moussaboaz.dev?subject=Custom%20Development%20Inquiry" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process" id="process">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>Discovery</h4>
+                    <p>We discuss your project requirements and goals in detail.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>Proposal</h4>
+                    <p>I send you a detailed proposal with timeline and deliverables.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>Development</h4>
+                    <p>I build your application with regular updates and reviews.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>Launch</h4>
+                    <p>Final deployment, handover, and support period begins.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stack" id="stack">
+        <div class="container">
+            <h2>Technologies I Use</h2>
+            <div class="stack-grid">
+                <div class="stack-item">
+                    <h4>Laravel 12</h4>
+                    <p>Backend API</p>
+                </div>
+                <div class="stack-item">
+                    <h4>Angular 19</h4>
+                    <p>Frontend</p>
+                </div>
+                <div class="stack-item">
+                    <h4>PHP 8.4</h4>
+                    <p>Server Language</p>
+                </div>
+                <div class="stack-item">
+                    <h4>TypeScript</h4>
+                    <p>Type Safety</p>
+                </div>
+                <div class="stack-item">
+                    <h4>Docker</h4>
+                    <p>Containerization</p>
+                </div>
+                <div class="stack-item">
+                    <h4>Stripe</h4>
+                    <p>Payments</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Build Your SaaS?</h2>
+            <p>Let's discuss your project and get started.</p>
+            <a href="mailto:contact@moussaboaz.dev?subject=SaaS%20Project%20Inquiry" class="btn">Start Your Project</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Built with care by <a href="https://github.com/MoussaBoaz" target="_blank">MoussaBoaz</a></p>
+            <p style="margin-top: 8px;"><a href="mailto:contact@moussaboaz.dev">contact@moussaboaz.dev</a></p>
+        </div>
+    </footer>
+</body>
+</html>
